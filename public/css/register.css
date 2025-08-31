@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    background-color: #EAE7CC;
+    color: #39300d;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #59402F;
+    padding: 15px 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.logo a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo a img {
+    display: block;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 60px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+    background-color: #d6ad42;
+    color: #39300d;
+    transform: translateY(-2px);
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Signup container */
+.signup-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 50px;
+    min-height: calc(100vh - 80px);
+}
+
+.signup-left {
+   flex: 1;
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.5;
+    max-width: 500px;
+    margin-left: -50px;
+    margin-top: -48px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.signup-left:hover {
+    transform: scale(1.05); 
+    color: #d6ad42; 
+}
+
+.signup-card {
+    background-color: #FEF4B1;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Headings */
+.signup-card h2 {
+    margin-top: 5px; 
+    margin-bottom: 15px; 
+    color: #5A4634;
+}
+
+/* Form rows and inputs */
+.form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.signup-card input,
+.signup-card select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    box-sizing: border-box;
+    margin: 0 0 5px 0;
+}
+
+/* Flexible inputs in a row */
+.form-row input,
+.form-row select {
+    flex: 1;
+    min-width: 0;
+}
+
+.contact-group {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fff;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+.contact-group span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+    margin-right: 8px;
+}
+
+.contact-group span img {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.contact-group input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 14px;
+    padding: 6px 0;
+    min-width: 0;
+}
+
+/* Password fields */
+.password-row {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+/* Buttons */
+.signup-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: #8B5E3C;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.signup-btn:hover {
+    background-color: #a67850;
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.login-link a {
+    color: #59402F;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+input:focus,
+select:focus {
+    border-color: #8B5E3C;
+    box-shadow: 0 0 5px rgba(139,94,60,0.5);
+}
+
+.contact-group input:focus {
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.alert-error ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #5b3a21;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        padding: 15px;
+        width: 150px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .signup-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .signup-left {
+        text-align: center;
+        margin: 0 0 20px 0;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.error-border {
+    border: 2px solid red !important;
+}
+
+.success-border {
+    border: 2px solid green !important;
+}
+
+/* ✅ Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 350px;
+    max-width: 90%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.modal-content h2 {
+    margin-bottom: 15px;
+    color: #5b3a21;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+}
+
+.modal-content button {
+    padding: 10px 20px;
+    border: none;
+    background: #5b3a21;
+    color: white;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background: #45a049;
+}
+
+/* Add these styles to your existing register.css */
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.error-message {
+    color: #d93025;
+    font-size: 0.8rem;
+    margin-top: 5px;
+    display: none;
+}
+
+.error-border {
+    border: 2px solid #d93025 !important;
+}
+
+.success-border {
+    border: 2px solid #0f9d58 !important;
+}
+
+.contact-group.error-border {
+    border: 2px solid #d93025 !important;
+}
+
+select.error-border {
+    border: 2px solid #d93025 !important;
+}
+
+/* Adjust form row spacing for error messages */
+.form-row {
+    margin-bottom: 5px;
+}
+
+/* Ensure proper spacing for address dropdowns */
+.form-row.barangay {
+    margin-bottom: 15px;
+}

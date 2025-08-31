@@ -1,0 +1,450 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+
+    /* Background */
+    background: url("../images/bgimage.jpg") no-repeat center center fixed;
+    background-size: cover;
+
+    /* Optional: overlay to darken/lighten */
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(225, 224, 224, 0.552); /* dark overlay */
+    z-index: -1;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #59402F;
+    padding: 15px 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.logo a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo a img {
+    display: block;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 60px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+    background-color: #d6ad42;
+    color: #39300d;
+    transform: translateY(-2px);
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+.login-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 50px;
+    min-height: calc(100vh - 80px);
+}
+
+.login-left {
+    flex: 1;
+    color: #39300d;
+    font-size: 2rem;
+    font-weight: bold;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    line-height: 1.5;
+    max-width: 500px;
+    margin-left: 90px;
+    transition: transform 0.3s ease, color 0.3s ease; 
+}
+
+.login-left:hover {
+    transform: scale(1.05); 
+    color: #d6ad42; 
+}
+
+.login-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.login-card {
+    background-color: #FEF4B1;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    width: 320px;
+    position: relative;
+    text-align: center;
+    margin-left: 240px;
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+    
+.input-group {
+    position: relative;
+    width: 100%;
+    max-width: 280px;  
+    margin-top: 10px; 
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.input-group img {
+    position: absolute;
+    right: 12px;
+    top: 52%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    opacity: 0.9;
+    cursor: pointer;
+}
+
+.forgot {
+    font-size: 0.9rem;
+    color: #59402F;
+    text-decoration: none;
+    margin-bottom: 15px;
+    display: block;  
+    text-align: left; 
+    margin-left: 2px;
+}
+
+.login-btn {
+    background-color: #8b5e3c;
+    color: white;
+    border: none;
+    padding: 12px 30px;  
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    min-width: 120px;
+}
+
+.login-btn:hover {
+    background-color: #d6ad42;
+    color: #39300d;
+}
+
+.divider {
+    font-size: 0.9rem;
+    color: #999;
+    margin: 10px 0;
+}
+
+.google-btn {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 260px;
+}
+
+.signup {
+    font-size: 0.9rem;
+}
+
+.signup a {
+    color: #59402F;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.signup a:hover {
+    text-decoration: underline;
+}
+
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Container for the dog image */
+.dogs-img-container {
+    text-align: right;
+    position: absolute;
+    top: 75px;
+    left: 74.9%;
+}
+
+/* Style for the dog image */
+.dogs-img {
+    display: inline-block;
+    width: 190px;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #5b3a21;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        padding: 15px;
+        width: 150px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .login-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+    
+    .login-left {
+        margin-left: 0;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .login-card {
+        margin-left: 0;
+    }
+}
+
+/* 🔹 Modal Styles */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.modal h3 {
+    margin: 0 0 10px;
+    color: #5b3a21;
+}
+
+.modal p {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    padding: 8px 15px;
+    background: #5b3a21;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.6s ease;
+}
+
+.close-btn:hover {
+    background: #4a2f1a;
+}
+
+/* 🔹 Modal Forgot Password */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; 
+    top: 0;
+    width: 100%; 
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 12% auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(-20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.modal h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.modal input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.close-btn, .send-btn {
+    padding: 8px 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.close-btn {
+    background: #888;
+    color: white;
+}
+
+.send-btn {
+    background: #5b3a21;
+    color: white;
+}
+
+/* 🔹 OK Button (Login Success) */
+.ok-btn {
+    padding: 8px 15px;
+    background: #5b3a21;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.3s ease;
+}
+
+.ok-btn:hover {
+    background: green;
+}
+
+/* 🔹 Cancel Button (Forgot Password) */
+.cancel-btn {
+    padding: 8px 15px;
+    background: #888;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: #fff;
+    transition: background 0.3s ease;
+}
+
+.cancel-btn:hover {
+    background: red;
+}
+
+/* 🔹 Send Button (Forgot Password) */
+.send-btn {
+    padding: 8px 15px;
+    background: #5b3a21;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.send-btn:hover {
+    background: green;
+}

@@ -18,7 +18,7 @@
     </div>
     <nav class="nav-links">
       <a href="{{ url('home') }}">Home</a>
-      <a href="{{ url('pets') }}">Pets</a>
+      <a href="{{ url('user-pets') }}">Pets</a>
       <a href="{{ url('about') }}">About</a>
       <a href="{{ url('login') }}">Login</a>
     </nav>
@@ -27,7 +27,7 @@
 
   <!-- Search + Filter -->
   <div class="search-filter">
-    <input type="text" placeholder="Search pets...">
+    <input type="text" id="searchInput" placeholder="Search pets...">
 
     <!-- Type Dropdown -->
     <select id="typeSelect">
@@ -54,26 +54,13 @@
 
   <!-- Pets Container -->
   <div class="pets-container" id="petsContainer">
-   <!-- Dogs -->
-   <div class="pet-card" data-type="dog" data-breed="Aspin" data-sex="m">
+    <!-- Sample pets (dogs + cats) -->
+    <div class="pet-card" data-type="dog" data-breed="Aspin" data-sex="m">
       <div class="pet-image">
         <img src="{{ asset('images/dog1.jfif') }}" alt="">
       </div>
       <div class="pet-details">
         <p>Name: Chuchu</p>
-        <p>Breed: Aspin</p>
-        <p>Sex: Male</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
-
-    <div class="pet-card" data-type="dog" data-breed="Aspin" data-sex="m">
-      <div class="pet-image">
-        <img src="{{ asset('images/dog2.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Max</p>
         <p>Breed: Aspin</p>
         <p>Sex: Male</p>
         <p>Status: Available</p>
@@ -94,20 +81,6 @@
       <button class="adopt-btn">Adopt Me</button>
     </div>
 
-    <div class="pet-card" data-type="dog" data-breed="Aspin" data-sex="m">
-      <div class="pet-image">
-        <img src="{{ asset('images/dog4.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Rocky</p>
-        <p>Breed: Aspin</p>
-        <p>Sex: Male</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
-
-    <!-- Cats -->
     <div class="pet-card" data-type="cat" data-breed="Puspin" data-sex="f">
       <div class="pet-image">
         <img src="{{ asset('images/cat1.jfif') }}" alt="">
@@ -127,32 +100,6 @@
       </div>
       <div class="pet-details">
         <p>Name: Leo</p>
-        <p>Breed: Puspin</p>
-        <p>Sex: Male</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
-
-    <div class="pet-card" data-type="cat" data-breed="Puspin" data-sex="f">
-      <div class="pet-image">
-        <img src="{{ asset('images/cat3.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Kitty</p>
-        <p>Breed: Puspin</p>
-        <p>Sex: Female</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
-
-    <div class="pet-card" data-type="cat" data-breed="Puspin" data-sex="m">
-      <div class="pet-image">
-        <img src="{{ asset('images/cat4.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Coco</p>
         <p>Breed: Puspin</p>
         <p>Sex: Male</p>
         <p>Status: Available</p>
@@ -207,7 +154,97 @@
     </div>
   </div>
 
-  <!-- Scripts -->
-  <script src="{{ asset('js/pets.js') }}"></script>
+  <!-- Inline JS -->
+<script>
+    // Modal logic
+    const modal = document.getElementById('adoptModal');
+    const closeBtn = document.getElementById('closeModal');
+
+    // Target everything except modal for blur
+    function addBlur() {
+      document.querySelectorAll("body > *:not(#adoptModal)").forEach(el => {
+        el.classList.add("blurred");
+      });
+    }
+    function removeBlur() {
+      document.querySelectorAll("body > *:not(#adoptModal)").forEach(el => {
+        el.classList.remove("blurred");
+      });
+    }
+
+    document.querySelectorAll('.adopt-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        modal.style.display = 'flex';
+        addBlur();
+      });
+    });
+
+    closeBtn.onclick = () => {
+      modal.style.display = 'none';
+      removeBlur();
+    };
+
+    window.onclick = (e) => { 
+      if (e.target === modal) {
+        modal.style.display = 'none'; 
+        removeBlur();
+      }
+    };
+
+    // Breed select (LOCAL ONLY)
+    const typeSelect = document.getElementById("typeSelect");
+    const breedSelect = document.getElementById("breedSelect");
+
+    function loadBreeds(type) {
+      breedSelect.innerHTML = '<option value="" disabled selected hidden>Breed</option>';
+
+      if (type === "dog") {
+        ["Aspin"].forEach(local => {
+          const option = document.createElement("option");
+          option.value = local;
+          option.textContent = local;
+          breedSelect.appendChild(option);
+        });
+      }
+      if (type === "cat") {
+        ["Puspin"].forEach(local => {
+          const option = document.createElement("option");
+          option.value = local;
+          option.textContent = local;
+          breedSelect.appendChild(option);
+        });
+      }
+    }
+
+    typeSelect.addEventListener("change", (e) => {
+      loadBreeds(e.target.value);
+    });
+
+    // Filtering
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const type = typeSelect.value;
+      const breed = breedSelect.value;
+      const sex = document.getElementById("sexSelect").value;
+      const searchText = document.querySelector("input").value.toLowerCase();
+
+      document.querySelectorAll(".pet-card").forEach(card => {
+        const cardType = card.dataset.type;
+        const cardBreed = card.dataset.breed;
+        const cardSex = card.dataset.sex;
+        const cardText = card.innerText.toLowerCase();
+
+        let show = true;
+        if (type && type !== cardType) show = false;
+        if (breed && breed !== cardBreed) show = false;
+        if (sex && sex !== cardSex) show = false;
+        if (searchText && !cardText.includes(searchText)) show = false;
+
+        card.style.display = show ? "block" : "none";
+      });
+    });
+</script>
+
+
+
 </body>
 </html>

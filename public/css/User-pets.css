@@ -270,6 +270,18 @@ box-shadow: 0 10px 10px rgba(0,0,0,0.15);}
     font-weight: bold;
 }
 
+body.blur-background {
+    filter: blur(5px);
+    pointer-events: none; /* disables clicking in the background */
+    user-select: none;    /* disables selecting background text */
+}
+
+.blurred {
+  filter: blur(5px);
+  transition: filter 0.3s ease;
+}
+
+
 
 /* Animation */
 @keyframes fadeIn {

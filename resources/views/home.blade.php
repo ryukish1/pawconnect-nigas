@@ -14,7 +14,7 @@
   <!-- ===== NAVBAR ===== -->
   <header class="navbar">
   <div class="logo">
-    <a href="{{ url('/') }}" class="logo-link" aria-label="PawConnect Home">
+    <a href="{{ url('/home') }}" class="logo-link" aria-label="PawConnect Home">
       <img src="{{ asset('images/PET_logo.png') }}" alt="PawConnect Logo" class="logo-img">
       <span class="logo-text">PawConnect</span>
     </a>

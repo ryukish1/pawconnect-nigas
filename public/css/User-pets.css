@@ -1,0 +1,322 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    background-color: #EAE7CC;
+    color: #39300d;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #59402F;
+    padding: 15px 30px; /* slightly slimmer */
+box-shadow: 0 10px 10px rgba(0,0,0,0.15);}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.logo a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo a img {
+    display: block;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 60px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+    background-color: #d6ad42;
+    color: #39300d;
+    transform: translateY(-2px);
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* Search bar + filters */
+.search-filter {
+    display: flex;
+    gap: 12px;
+    margin: 20px;
+    padding: 15px;
+    background-color: #fdf9e6; /* soft background */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    justify-content: center; /* center filters */
+    flex-wrap: wrap; /* responsive */
+}
+
+.search-filter input,
+.search-filter select {
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #fff8e1;
+}
+
+.search-filter input:focus,
+.search-filter select:focus {
+    border-color: #d4a373;
+    box-shadow: 0 0 6px rgba(212, 163, 115, 0.4);
+}
+
+/* Optional button styling */
+.search-filter button {
+    padding: 10px 18px;
+    font-size: 1rem;
+    background-color: #d4a373;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.search-filter button:hover {
+    background-color: #b5835a;
+}
+
+/* Pets container */
+.pets-container {
+    display: flex;
+    gap: 100px; /* more space between cards */
+    flex-wrap: wrap;
+    margin: 80px;
+    margin-top: 50px;
+    justify-content: center; /* center cards */
+}
+
+/* Pet card */
+/* Hover animation for pet cards */
+.pet-card {
+    background-color: #f5f0d5;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    width: 240px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth animation */
+}
+
+.pet-card:hover {
+    transform: translateY(-8px) scale(1.03); /* lift & slightly enlarge */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); /* deeper shadow */
+}
+
+
+.pet-image {
+    background-color: #ddd;
+    height: 200px; /* taller image */
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.pet-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pet-details {
+    margin: 10px 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.adopt-btn {
+    background-color: #8b5e3c;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.adopt-btn:hover {
+    background-color: #6f472b;
+}
+
+.search-filter input,
+.search-filter select,
+.search-filter button {
+    padding: 8px;
+    font-size: 1rem;
+    width: 300px;
+}
+
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+}
+
+.modal-content {
+    background: #EAE7CC;
+    margin: auto;
+    padding: 30px 40px;
+    border-radius: 12px;
+    width: 95%;            /* takes more space */
+    max-width: 700px;      /* wider form box */
+    animation: fadeIn 0.3s ease;
+    position: relative;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    text-align: center;
+    color: #333;
+}
+
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #555;
+}
+
+.close-btn:hover {
+    color: red;
+}
+
+/* Inputs */
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.modal-content button {
+    width: 100%;
+    padding: 10px;
+    background: #6f472b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal-content button:hover {
+    background: #d6ad42;
+}
+
+.intro-text {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.intro-text h3 {
+    color: #6f472b;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .animal-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .animal-image img {
+        width: 100%;
+    }
+
+    .animal-details {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #5b3a21;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        padding: 15px;
+        width: 150px;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .hero-image img {
+        width: 90%;
+        transform: translateY(20px);
+    }
+}

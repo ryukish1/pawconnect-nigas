@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Livewire\Admin\UserTable;
+use App\Http\Controllers\PetsController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -25,3 +26,4 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/pets', [AdminDashboardController::class, 'pets'])->name('pets');
 });
 
+Route::get('/pets', [PetsController::class, 'index'])->name('pets.index');

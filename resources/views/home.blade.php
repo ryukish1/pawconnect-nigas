@@ -22,7 +22,7 @@
 
   <nav class="nav-links" aria-label="Primary">
     <a href="{{ url('/home') }}">Home</a>
-    <a href="{{ url('/pets') }}">Pets</a>
+    <a href="{{ route('pets.index') }}">Pets</a>
     <a href="{{ url('/about') }}">About</a>
 
     {{-- If guest (not logged in) --}}

@@ -60,7 +60,8 @@
             <div class="h-48 w-full flex items-center justify-center bg-gray-100">
                 <img src="{{ asset('storage/' . $pet->pet_image) }}" 
      alt="{{ $pet->pet_name }}" 
-     class="w-full max-h-64 object-contain mx-auto">
+     class="max-w-[200px] max-h-[200px] object-contain mx-auto">
+
 
 
             </div>

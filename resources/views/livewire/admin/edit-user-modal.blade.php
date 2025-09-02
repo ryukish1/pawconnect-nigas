@@ -15,9 +15,9 @@
                     <!-- First Name -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">First Name</label>
-                        <input type="text" wire:model="user.first_name"
+                        <input type="text" wire:model="form.first_name"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.first_name') 
+                        @error('form.first_name') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -25,10 +25,9 @@
                     <!-- Last Name -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">Last Name</label>
-                        <input type="text" wire:model="user.last_name"
-                            value="{{ old('user.last_name', $user->last_name) }}"
+                        <input type="text" wire:model="form.last_name"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.last_name') 
+                        @error('form.last_name') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -36,10 +35,9 @@
                     <!-- Email -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">Email</label>
-                        <input type="email" wire:model="user.email"
-                            value="{{ old('user.email', $user->email) }}"
+                        <input type="email" wire:model="form.email"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.email') 
+                        @error('form.email') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -47,10 +45,9 @@
                     <!-- Phone -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">Phone</label>
-                        <input type="text" wire:model="user.phone"
-                            value="{{ old('user.phone', $user->phone) }}"
+                        <input type="text" wire:model="form.phone"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.phone') 
+                        @error('form.phone') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -58,10 +55,9 @@
                     <!-- Role -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">Role</label>
-                        <input type="text" wire:model="user.role"
-                            value="{{ old('user.role', $user->role) }}"
+                        <input type="text" wire:model="form.role"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.role') 
+                        @error('form.role') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -69,10 +65,9 @@
                     <!-- Region -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">Region</label>
-                        <input type="text" wire:model="user.region"
-                            value="{{ old('user.region', $user->region) }}"
+                        <input type="text" wire:model="form.region"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.region') 
+                        @error('form.region') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -80,10 +75,9 @@
                     <!-- City -->
                     <div class="mb-4">
                         <label class="block text-sm font-medium mb-1">City</label>
-                        <input type="text" wire:model="user.city"
-                            value="{{ old('user.city', $user->city) }}"
+                        <input type="text" wire:model="form.city"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.city') 
+                        @error('form.city') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>
@@ -91,10 +85,9 @@
                     <!-- Barangay -->
                     <div class="mb-6">
                         <label class="block text-sm font-medium mb-1">Barangay</label>
-                        <input type="text" wire:model="user.barangay"
-                            value="{{ old('user.barangay', $user->barangay) }}"
+                        <input type="text" wire:model="form.barangay"
                             class="w-full border rounded px-3 py-2">
-                        @error('user.barangay') 
+                        @error('form.barangay') 
                             <span class="text-red-500 text-sm">{{ $message }}</span> 
                         @enderror
                     </div>

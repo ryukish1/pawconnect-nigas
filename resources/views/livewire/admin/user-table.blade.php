@@ -8,6 +8,23 @@
         </div>
     @endif
 
+    <!-- 🔎 Search + Filter -->
+    <div class="flex justify-between items-center mb-4 space-x-2">
+    <!-- Dropdown -->
+    <select wire:model="searchBy" class="px-3 py-2 border rounded">
+        <option value="name">Name</option>
+        <option value="phone">Phone</option>
+        <option value="email">Email</option>
+        <option value="created_at">Created At</option>
+    </select>
+
+    <!-- Search Box -->
+    <input type="text" 
+       wire:model.lazy="search"
+       placeholder="Search..."
+       class="px-3 py-2 border rounded w-1/3">
+       </div>
+
     <div class="overflow-x-auto w-full bg-white shadow-lg rounded-lg">
         <table class="min-w-full border border-gray-200">
             <thead class="bg-gray-100">
@@ -25,7 +42,7 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach($users as $user)
+                @forelse($users as $user)
                     <tr class="hover:bg-gray-50">
                         <td class="px-4 py-2 border-b text-sm">{{ $user->id }}</td>
                         <td class="px-4 py-2 border-b text-sm">{{ $user->first_name }} {{ $user->last_name }}</td>
@@ -53,9 +70,20 @@
                             </form>
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="10" class="px-4 py-4 text-center text-gray-500">
+                            No users found.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
+    </div>
+
+    <!-- 📄 Pagination -->
+    <div class="mt-4">
+        {{ $users->links() }}
     </div>
 
     {{-- Modal component --}}

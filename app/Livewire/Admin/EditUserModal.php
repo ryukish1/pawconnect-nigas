@@ -6,54 +6,61 @@ use Livewire\Component;
 use Livewire\Attributes\On;
 use App\Models\User;
 
-
 class EditUserModal extends Component
 {
-    public $user;
     public $showModal = false;
 
+    // Instead of $user = model, use a form array
+    public $form = [
+        'id'        => null,
+        'first_name'=> '',
+        'last_name' => '',
+        'email'     => '',
+        'phone'     => '',
+        'role'      => '',
+        'region'    => '',
+        'city'      => '',
+        'barangay'  => '',
+    ];
+
     #[On('openUserEdit')]
-public function openModal($id)
-{
-    $this->user = User::find($id);
+    public function openModal($id)
+    {
+        $user = User::find($id);
 
-    if (! $this->user) {
-        session()->flash('error', 'User not found.');
-        return;
+        if (! $user) {
+            session()->flash('error', 'User not found.');
+            return;
+        }
+
+        $this->form = $user->toArray();   // 👈 convert to array para gumana sa wire:model
+        $this->showModal = true;
     }
-
-    $this->showModal = true;
-}
-
 
     public function closeModal()
     {
-        $this->showModal = false;
+        $this->reset('showModal');
     }
 
     public function save()
-{
-    $validated = $this->validate([
-        'user.first_name' => 'required|string|max:255',
-        'user.last_name'  => 'required|string|max:255',
-        'user.email'      => 'required|email|max:255|unique:users,email,' . $this->user->id,
-        'user.phone'      => 'nullable|string|max:20',
-        'user.role'       => 'required|string|max:50',
-        'user.region'     => 'nullable|string|max:100',
-        'user.city'       => 'nullable|string|max:100',
-        'user.barangay'   => 'nullable|string|max:100',
-    ]);
+    {
+        $validated = $this->validate([
+            'form.first_name' => 'required|string|max:255',
+            'form.last_name'  => 'required|string|max:255',
+            'form.email'      => 'required|email|max:255|unique:users,email,' . $this->form['id'],
+            'form.phone'      => 'nullable|string|max:20',
+            'form.role'       => 'required|string|max:50',
+            'form.region'     => 'nullable|string|max:100',
+            'form.city'       => 'nullable|string|max:100',
+            'form.barangay'   => 'nullable|string|max:100',
+        ]);
 
-    $this->user->update($validated['user']);
+        User::findOrFail($this->form['id'])->update($validated['form']);
 
-    $this->showModal = false;
-
-    // Tell UserTable to refresh
-    $this->dispatch('userUpdated');
-
-    session()->flash('success', 'User updated successfully!');
-}
-
+        $this->showModal = false;
+        $this->dispatch('userUpdated'); // refresh parent
+        session()->flash('success', 'User updated successfully!');
+    }
 
     public function render()
     {

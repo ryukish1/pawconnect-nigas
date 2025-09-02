@@ -52,61 +52,51 @@
     <button id="searchBtn">Search</button>
   </div>
 
-  <!-- Pets Container -->
-  <div class="pets-container" id="petsContainer">
-    <!-- Sample pets (dogs + cats) -->
-    <div class="pet-card" data-type="dog" data-breed="Aspin" data-sex="m">
-      <div class="pet-image">
-        <img src="{{ asset('images/dog1.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Chuchu</p>
-        <p>Breed: Aspin</p>
-        <p>Sex: Male</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
 
-    <div class="pet-card" data-type="dog" data-breed="Aspin" data-sex="f">
-      <div class="pet-image">
-        <img src="{{ asset('images/dog3.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Bella</p>
-        <p>Breed: Aspin</p>
-        <p>Sex: Female</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
+<div class="pets-container grid grid-cols-1 md:grid-cols-3 gap-6">
+    @forelse ($pets as $pet)
+        <div class="pet-card bg-white shadow-lg rounded-lg overflow-hidden flex flex-col">
+            {{-- Pet Image --}}
+            <div class="h-48 w-full flex items-center justify-center bg-gray-100">
+                <img src="{{ asset('storage/' . $pet->pet_image) }}" 
+     alt="{{ $pet->pet_name }}" 
+     class="w-full max-h-64 object-contain mx-auto">
 
-    <div class="pet-card" data-type="cat" data-breed="Puspin" data-sex="f">
-      <div class="pet-image">
-        <img src="{{ asset('images/cat1.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Mimi</p>
-        <p>Breed: Puspin</p>
-        <p>Sex: Female</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
 
-    <div class="pet-card" data-type="cat" data-breed="Puspin" data-sex="m">
-      <div class="pet-image">
-        <img src="{{ asset('images/cat2.jfif') }}" alt="">
-      </div>
-      <div class="pet-details">
-        <p>Name: Leo</p>
-        <p>Breed: Puspin</p>
-        <p>Sex: Male</p>
-        <p>Status: Available</p>
-      </div>
-      <button class="adopt-btn">Adopt Me</button>
-    </div>
-  </div>
+            </div>
+
+            {{-- Pet Info --}}
+            <div class="p-4 flex-1 flex flex-col">
+                <h2 class="text-lg font-semibold">{{ $pet->pet_name }}</h2>
+                <p class="text-gray-600 text-sm">
+                    {{ ucfirst($pet->type) }} • {{ $pet->age }} yrs • {{ ucfirst($pet->gender) }}
+                </p>
+                <p class="text-gray-500 text-sm">{{ $pet->breed }} - {{ $pet->color }}</p>
+                <p class="mt-2 text-sm text-gray-700 flex-1">{{ $pet->description }}</p>
+
+                {{-- Status Badge --}}
+                <span class="inline-block mt-3 px-3 py-1 text-xs rounded 
+                    {{ strtolower($pet->status) === 'available' ? 'bg-green-200 text-green-800' : 'bg-yellow-200 text-yellow-800' }}">
+                    {{ ucfirst($pet->status) }}
+                </span>
+
+                {{-- Action Button --}}
+                @if(strtolower($pet->status) === 'adopted')
+                    <button class="bg-gray-400 text-white font-semibold py-2 px-4 rounded-lg cursor-not-allowed mt-3" disabled>
+                        Adopt Me
+                    </button>
+                @else
+                    <button class="adopt-btn bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg mt-3">
+                        Adopt Me
+                    </button>
+                @endif
+            </div>
+        </div>
+    @empty
+        <p class="col-span-3 text-center text-gray-500">No pets available.</p>
+    @endforelse
+</div>
+
 
   <!-- Modal -->
   <div id="adoptModal" class="modal">

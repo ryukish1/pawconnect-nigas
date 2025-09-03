@@ -377,3 +377,91 @@ select.error-border {
 .form-row.barangay {
     margin-bottom: 15px;
 }
+
+/* Mobile responsiveness */
+     @media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;      /* 🔹 center horizontally */
+        text-align: center;       /* 🔹 center text */
+        background-color: #59402F; /* same as navbar */
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        width: 100px;             /* pwede mo dagdagan para di dikit yung text */
+        padding: 10px;
+        border-radius: 8px;
+        z-index: 1000; /* para nasa ibabaw lang ng navbar */
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+        font-size: 28px;
+        z-index: 1100;
+        position: relative;
+    }
+}
+      /* ✅ Phone input with flag - same size as other inputs */
+.phone-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;       /* same as inputs */
+    padding: 10px;            /* same as inputs */
+    background: #fff;
+    width: 100%;              /* full width like other inputs */
+    font-size: 1rem;          /* match other inputs */
+    box-sizing: border-box;
+}
+
+.phone-wrapper img {
+    width: 20px;
+    height: 14px;
+    object-fit: cover;
+    border-radius: 2px;
+    margin-right: 8px;
+}
+
+.phone-wrapper span {
+    font-size: 1rem;          /* match input text */
+    margin-right: 8px;
+    color: #333;
+    white-space: nowrap;
+}
+
+
+.phone-wrapper input:focus:invalid {
+    box-shadow: none !important;
+    outline: none !important;
+    border: none !important;
+}
+phone-input {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+      .phone-input span {
+        position: absolute;
+        left: 10px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        color: #555;
+      }
+      .phone-input img {
+        width: 18px;
+        height: 12px;
+        object-fit: cover;
+      }
+      .phone-input input {
+        padding-left: 65px; /* space para sa flag +63 */
+        width: 100%;
+      }

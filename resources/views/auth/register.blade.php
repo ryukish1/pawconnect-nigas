@@ -63,18 +63,17 @@
                 </select>
             </div>
 
-            <!-- Contact Number -->
-            <!-- Contact Number -->
+            <!-- ✅ Contact Number -->
             <div class="form-row">
                 <input type="tel" 
                       placeholder="09123456789" 
                       name="phone" 
+                      maxlength="11"
                       pattern="^09[0-9]{9}$" 
                       value="{{ old('phone') }}" 
                       required 
                       title="Enter a valid 11-digit PH number starting with 09">
             </div>
-
 
             <input type="email" placeholder="Email" name="email" value="{{ old('email') }}" required>
             
@@ -117,7 +116,6 @@
   const successModal = document.getElementById("successModal");
   const closeModal = document.getElementById("closeModal");
 
-  // Set previously selected values if they exist (from validation errors)
   @if(old('region'))
     window.oldRegion = "{{ old('region') }}";
     window.oldCity = "{{ old('city') }}";
@@ -132,16 +130,12 @@
       const option = document.createElement("option");
       option.value = region.code;
       option.textContent = region.name;
-      
-      // Select previously selected region if exists
       if (typeof window.oldRegion !== 'undefined' && region.code === window.oldRegion) {
         option.selected = true;
       }
-      
       regionSelect.appendChild(option);
     });
 
-    // If a region was previously selected, trigger its change event
     if (typeof window.oldRegion !== 'undefined') {
       regionSelect.dispatchEvent(new Event('change'));
     }
@@ -164,24 +158,18 @@
           const option = document.createElement("option");
           option.value = city.code;
           option.textContent = city.name;
-          
-          // Select previously selected city if exists
           if (typeof window.oldCity !== 'undefined' && city.code === window.oldCity) {
             option.selected = true;
           }
-          
           citySelect.appendChild(option);
         });
 
         citySelect.disabled = false;
-        
-        // If a city was previously selected, trigger its change event
         if (typeof window.oldCity !== 'undefined') {
           setTimeout(() => {
             citySelect.dispatchEvent(new Event('change'));
           }, 100);
         }
-        
         return;
       }
 
@@ -196,19 +184,14 @@
           const option = document.createElement("option");
           option.value = city.code;
           option.textContent = city.name;
-          
-          // Select previously selected city if exists
           if (typeof window.oldCity !== 'undefined' && city.code === window.oldCity) {
             option.selected = true;
           }
-          
           citySelect.appendChild(option);
         });
       }
 
       citySelect.disabled = false;
-      
-      // If a city was previously selected, trigger its change event
       if (typeof window.oldCity !== 'undefined') {
         setTimeout(() => {
           citySelect.dispatchEvent(new Event('change'));
@@ -231,12 +214,9 @@
         const option = document.createElement("option");
         option.value = brgy.code;
         option.textContent = brgy.name;
-        
-        // Select previously selected barangay if exists
         if (typeof window.oldBarangay !== 'undefined' && brgy.code === window.oldBarangay) {
           option.selected = true;
         }
-        
         barangaySelect.appendChild(option);
       });
 
@@ -246,7 +226,7 @@
 
   loadRegions();
 
-  // ✅ Password validation (bubble + border color)
+  // ✅ Password validation
   const password = document.getElementById("password");
   const confirmPassword = document.getElementById("confirmPassword");
 
@@ -268,16 +248,9 @@
   password.addEventListener("input", validatePasswords);
   confirmPassword.addEventListener("input", validatePasswords);
 
-  // ✅ Ipakita ang modal kapag successful signup
-  signupForm.addEventListener("submit", function(e) {
-    // Let the form submit normally for server-side validation
-    // The modal will be shown only after successful registration
-    // which will be handled by the server response
-  });
-
   closeModal.addEventListener("click", () => {
     successModal.style.display = "none";
-    window.location.href = "{{ route('login') }}"; // redirect after closing
+    window.location.href = "{{ route('login') }}";
   });
 
   // ✅ Toggle Show/Hide Password
@@ -303,23 +276,32 @@
       toggleConfirmPassword.src = "{{ asset('images/passeyeicon.png') }}";
     }
   });
-  
-  // ✅ Phone number validation: must be 11 digits and start with 09
-document.querySelector('input[name="phone"]').addEventListener('blur', function() {
-  let phone = this.value.replace(/\D/g, ''); // remove non-digits
 
-  if (/^09\d{9}$/.test(phone)) {
-    this.value = phone; // keep cleaned-up value
-    this.setCustomValidity("");
-  } else {
-    this.setCustomValidity("Phone must be 11 digits and start with 09 (e.g., 09123456789)");
-  }
-});
+  // ✅ Phone number validation: only digits, max 11, must start with 09
+  const phoneInput = document.querySelector('input[name="phone"]');
 
-// Clear error while typing
-document.querySelector('input[name="phone"]').addEventListener('input', function() {
-  this.setCustomValidity("");
-});
+  phoneInput.addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, ''); 
+    if (this.value.length > 11) {
+      this.value = this.value.slice(0, 11);
+    }
+    this.setCustomValidity('');
+  });
+
+  phoneInput.addEventListener('blur', function () {
+    if (!/^09\d{9}$/.test(this.value)) {
+      this.setCustomValidity("Phone must be 11 digits and start with 09 (e.g., 09123456789)");
+    } else {
+      this.setCustomValidity('');
+    }
+  });
+
+  // 🔹 Hamburger toggle
+  const menuIcon = document.getElementById("menu-icon");
+  const navLinks = document.querySelector(".nav-links");
+  menuIcon.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+  });
 
 </script>
 </body>

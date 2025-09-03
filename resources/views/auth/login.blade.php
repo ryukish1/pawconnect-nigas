@@ -15,7 +15,7 @@
         </a>
         PawConnect
     </div>
-    <nav class="nav-links">
+    <nav class="nav-links" id="nav-links">
         <a href="{{ url('/home') }}">Home</a>
         <a href="{{ url('/pets') }}">Pets</a>
         <a href="{{ url('/about') }}">About</a>
@@ -195,6 +195,15 @@
             togglePassword.src = "{{ asset('images/passeyeicon.png') }}"; // icon kapag hidden
         }
     });
+
+    // 🔹 Hamburger toggle
+   const menuIcon = document.getElementById("menu-icon");
+const navLinks = document.querySelector(".nav-links");
+
+menuIcon.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
 </script>
 </body>
 </html>

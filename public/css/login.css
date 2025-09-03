@@ -5,28 +5,13 @@
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    height: 100vh;
-    font-family: Arial, sans-serif;
-
-    /* Background */
-    background: url("../images/bgimage.jpg") no-repeat center center fixed;
-    background-size: cover;
-
-    /* Optional: overlay to darken/lighten */
-    position: relative;
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    background-color: #EAE7CC;
+    color: #39300d;
 }
 
-body::before {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(225, 224, 224, 0.552); /* dark overlay */
-    z-index: -1;
-}
-
-
+/* Navbar */
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -109,8 +94,8 @@ body::before {
 .login-left:hover {
     transform: scale(1.05); 
     color: #d6ad42; 
-}
 
+}
 .login-right {
     flex: 1;
     display: flex;
@@ -119,43 +104,46 @@ body::before {
 
 .login-card {
     background-color: #FEF4B1;
-    padding: 30px;
+    padding: 40px;               
     border-radius: 12px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    width: 320px;
+    width: 90%;                 
+    max-width: 400px;           
     position: relative;
     text-align: center;
-    margin-left: 240px;
+    margin-left: 15%;   /* 🔹 push sa kanan */
 }
+          
 
 .login-card h2 {
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    color: #59402F;   /* 🔹 same color as Sign Up link */
+    font-weight: bold;
 }
     
 .input-group {
     position: relative;
-    width: 100%;
-    max-width: 280px;  
-    margin-top: 10px; 
-    margin-bottom: 20px;
+    width: 90%;                 
+    margin: 14px auto 22px auto; 
 }
 
 .input-group input {
-    width: 100%;
-    padding: 12px 40px 12px 12px;
+    width: 100%;                 
+    padding: 14px 44px 14px 14px; 
     border: 1px solid #ccc;
     border-radius: 8px;
     font-size: 1rem;
+    box-sizing: border-box;      
 }
 
 .input-group img {
     position: absolute;
-    right: 12px;
-    top: 52%;
+    right: 14px;                 
+    top: 50%;                    
     transform: translateY(-50%);
-    width: 20px;
-    height: 20px;
+    width: 22px;                 
+    height: 22px;
     opacity: 0.9;
     cursor: pointer;
 }
@@ -164,22 +152,22 @@ body::before {
     font-size: 0.9rem;
     color: #59402F;
     text-decoration: none;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
     display: block;  
     text-align: left; 
-    margin-left: 2px;
+    margin-left: 20px;
 }
 
 .login-btn {
     background-color: #8b5e3c;
     color: white;
     border: none;
-    padding: 12px 30px;  
+    padding: 14px 32px;  
     border-radius: 8px;
     cursor: pointer;
     font-size: 1rem;
-    margin-bottom: 15px;
-    min-width: 120px;
+    margin-bottom: 18px;
+    min-width: 160px;            
 }
 
 .login-btn:hover {
@@ -190,13 +178,13 @@ body::before {
 .divider {
     font-size: 0.9rem;
     color: #999;
-    margin: 10px 0;
+    margin: 12px 0;
 }
 
 .google-btn {
     background-color: white;
     border: 1px solid #ccc;
-    padding: 10px;
+    padding: 12px;
     border-radius: 8px;
     cursor: pointer;
     font-size: 1rem;
@@ -204,9 +192,10 @@ body::before {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 15px;
-    width: 100%;
-    max-width: 260px;
+    margin-bottom: 18px;
+    width: 90%;                
+    margin-left: auto;           
+    margin-right: auto;
 }
 
 .signup {
@@ -225,9 +214,12 @@ body::before {
 
 .alert {
     padding: 10px;
-    margin-bottom: 15px;
+    margin: 0 auto 15px; 
     border-radius: 6px;
     font-size: 0.9rem;
+    width: 90%;          
+    max-width: 400px;    
+    text-align: center;  
 }
 
 .alert-success {
@@ -242,7 +234,6 @@ body::before {
     border: 1px solid #f5c6cb;
 }
 
-/* Container for the dog image */
 .dogs-img-container {
     text-align: right;
     position: absolute;
@@ -250,7 +241,7 @@ body::before {
     left: 74.9%;
 }
 
-/* Style for the dog image */
+
 .dogs-img {
     display: inline-block;
     width: 190px;
@@ -293,7 +284,7 @@ body::before {
     }
 }
 
-/* 🔹 Modal Styles */
+
 .modal {
     display: none; 
     position: fixed;
@@ -345,7 +336,7 @@ body::before {
     background: #4a2f1a;
 }
 
-/* 🔹 Modal Forgot Password */
+
 .modal {
     display: none;
     position: fixed;
@@ -404,7 +395,7 @@ body::before {
     color: white;
 }
 
-/* 🔹 OK Button (Login Success) */
+
 .ok-btn {
     padding: 8px 15px;
     background: #5b3a21;
@@ -419,7 +410,7 @@ body::before {
     background: green;
 }
 
-/* 🔹 Cancel Button (Forgot Password) */
+
 .cancel-btn {
     padding: 8px 15px;
     background: #888;
@@ -434,7 +425,7 @@ body::before {
     background: red;
 }
 
-/* 🔹 Send Button (Forgot Password) */
+
 .send-btn {
     padding: 8px 15px;
     background: #5b3a21;
@@ -447,4 +438,32 @@ body::before {
 
 .send-btn:hover {
     background: green;
+}
+
+/* Mobile responsiveness */
+       @media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background-color: #59402F; /* same as navbar */
+        position: absolute;
+        top: 60px;
+        right: 10px;
+        width: 100px;
+        padding: 10px;
+        border-radius: 8px;
+        z-index: 1000; /* 🔹 para nasa ibabaw lang ng navbar, hindi tatakip sa text */
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+        font-size: 28px;
+        z-index: 1100; /* 🔹 para clickable palagi */
+        position: relative;
+    }
 }

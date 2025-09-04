@@ -18,9 +18,13 @@
     </div>
     <nav class="nav-links">
       <a href="{{ url('home') }}">Home</a>
-      <a href="{{ url('user-pets') }}">Pets</a>
+    <a href="{{ route('pets.index') }}">Pets</a>
       <a href="{{ url('about') }}">About</a>
-      <a href="{{ url('login') }}">Login</a>
+ <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+        @csrf
+        <button type="submit" class="btn btn--ghost">Logout</button>
+      </form>
+      
     </nav>
     <div class="menu-icon" id="menu-icon">&#9776;</div>
   </header>
@@ -68,12 +72,12 @@
 
             {{-- Pet Info --}}
             <div class="p-4 flex-1 flex flex-col">
-                <h2 class="text-lg font-semibold">{{ $pet->pet_name }}</h2>
-                <p class="text-gray-600 text-sm">
-                    {{ ucfirst($pet->type) }} • {{ $pet->age }} yrs • {{ ucfirst($pet->gender) }}
-                </p>
-                <p class="text-gray-500 text-sm">{{ $pet->breed }} - {{ $pet->color }}</p>
-                <p class="mt-2 text-sm text-gray-700 flex-1">{{ $pet->description }}</p>
+               <h2 class="text-base font-semibold">{{ $pet->pet_name }}</h2>
+<p class="text-gray-300 text-xs">
+    {{ ucfirst($pet->type) }} • {{ $pet->age }} yrs • {{ ucfirst($pet->gender) }}
+</p>
+<p class="text-gray-500 text-xs">{{ $pet->breed }} - {{ $pet->color }}</p>
+<p class="mt-2 text-xs text-gray-700 flex-1">{{ $pet->description }}</p>
 
                 {{-- Status Badge --}}
                 <span class="inline-block mt-3 px-3 py-1 text-xs rounded 

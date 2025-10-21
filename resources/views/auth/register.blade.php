@@ -4,23 +4,44 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PawConnect - Sign Up</title>
+    <link rel="stylesheet" href="{{ asset('css/navigation.css') }}">
     <link rel="stylesheet" href="{{ asset('css/register.css') }}">
 </head>
 <body>
 <header class="navbar">
     <div class="logo">
-        <a href="{{ url('/') }}">
+        <a href="{{ url('/') }}" class="logo-link" aria-label="PawConnect Home">
             <img src="{{ asset('images/PET_logo.png') }}" alt="PawConnect Logo" class="logo-img">
+            <span class="logo-text">PawConnect</span>
         </a>
-        PawConnect
     </div>
-    <nav class="nav-links">
-        <a href="{{ url('/home') }}">Home</a>
-        <a href="{{ url('/pets') }}">Pets</a>
+
+    <nav class="nav-links" aria-label="Primary">
+        <a href="{{ url('/') }}">Home</a>
+        <a href="{{ route('pets.index') }}">Pets</a>
         <a href="{{ url('/about') }}">About</a>
-        <a href="{{ route('login') }}">Login</a>
+        
+        {{-- Guest links --}}
+        @guest
+            <a href="{{ route('login') }}" class="btn btn--ghost">Login</a>
+            <a href="{{ route('register') }}" class="btn btn--primary">Register</a>
+        @endguest
+
+        {{-- Logged in links --}}
+        @auth
+            @if(Auth::user()->role === 'admin')
+                <a href="{{ route('admin.dashboard') }}" class="btn btn--ghost">Admin Dashboard</a>
+            @endif
+            <a href="{{ route('adoption.index') }}" class="btn btn--ghost">My Adoptions</a>
+
+            <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+                @csrf
+                <button type="submit" class="btn btn--ghost">Logout</button>
+            </form>
+        @endauth
     </nav>
-    <div class="menu-icon" id="menu-icon">&#9776;</div>
+
+    <button class="menu-icon" id="menuToggle" aria-label="Open Menu" aria-expanded="false">☰</button>
 </header>
 
 <main class="signup-container">
@@ -296,12 +317,16 @@
     }
   });
 
-  // 🔹 Hamburger toggle
-  const menuIcon = document.getElementById("menu-icon");
-  const navLinks = document.querySelector(".nav-links");
-  menuIcon.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-  });
+  // 🔹 Mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', () => {
+      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!expanded));
+      navLinks.classList.toggle('show');
+    });
+  }
 
 </script>
 </body>

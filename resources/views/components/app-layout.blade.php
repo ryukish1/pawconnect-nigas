@@ -24,26 +24,26 @@
         </div>
 
         <nav class="nav-links" aria-label="Primary">
-            <x-nav-link href="{{ url('/') }}">Home</x-nav-link>
-            <x-nav-link href="{{ route('pets.index') }}">Pets</x-nav-link>
-            <x-nav-link href="{{ url('/about') }}">About</x-nav-link>
+            <a href="{{ url('/') }}">Home</a>
+            <a href="{{ route('pets.index') }}">Pets</a>
+            <a href="{{ url('/about') }}">About</a>
 
             {{-- If guest (not logged in) --}}
             @guest
-                <x-button variant="outline" size="medium" href="{{ route('login') }}">Login</x-button>
-                <x-button variant="outline" size="medium" href="{{ route('register') }}">Register</x-button>
+                <a href="{{ route('login') }}" class="btn btn--ghost">Login</a>
+                <a href="{{ route('register') }}" class="btn btn--primary">Register</a>
             @endguest
 
             {{-- If logged in --}}
             @auth
                 @if(Auth::user()->role === 'admin')
-                    <x-button variant="ghost" size="medium" href="{{ route('admin.dashboard') }}">Admin Dashboard</x-button>
+                    <a href="{{ route('admin.dashboard') }}" class="btn btn--ghost">Admin Dashboard</a>
                 @endif
-                <x-button variant="ghost" size="medium" href="{{ route('adoption.index') }}">My Adoptions</x-button>
+                <a href="{{ route('adoption.index') }}" class="btn btn--ghost">My Adoptions</a>
 
                 <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                     @csrf
-                    <x-button variant="ghost" size="medium" type="submit">Logout</x-button>
+                    <button type="submit" class="btn btn--ghost">Logout</button>
                 </form>
             @endauth
         </nav>

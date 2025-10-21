@@ -11,65 +11,7 @@ body {
     color: #39300d;
 }
 
-/* Navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #59402F;
-    padding: 15px 30px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: white;
-    font-size: 1.4rem;
-    font-weight: bold;
-}
-
-.logo a {
-    display: inline-flex;
-    align-items: center;
-}
-
-.logo a img {
-    display: block;
-}
-
-.logo-img {
-    height: 50px;
-    width: auto;
-}
-
-.nav-links {
-    display: flex;
-    gap: 60px;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-    padding: 8px 15px;
-    border-radius: 6px;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
-}
-
-.nav-links a:hover {
-    background-color: #d6ad42;
-    color: #39300d;
-    transform: translateY(-2px);
-}
-
-.menu-icon {
-    display: none;
-    font-size: 1.5rem;
-    color: white;
-    cursor: pointer;
-}
+/* Navbar styles moved to navigation.css */
 
 .login-container {
     display: flex;
@@ -339,25 +281,7 @@ body {
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-    .nav-links {
-        display: none;
-        position: absolute;
-        right: 0;
-        top: 60px;
-        background-color: #5b3a21;
-        padding: 15px;
-        width: 150px;
-    }
-
-    .nav-links.show {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .menu-icon {
-        display: block;
-    }
+    /* Navbar mobile styles in navigation.css */
 
     .login-container {
         flex-direction: column;

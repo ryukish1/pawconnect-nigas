@@ -6,6 +6,7 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 use App\Models\Pet;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Http;
 
 class EditPetModal extends Component
 {
@@ -27,6 +28,8 @@ class EditPetModal extends Component
     ];
 
     public $image; // holds new uploaded file
+    public $breeds = [];
+    public $loadingBreeds = false;
 
     protected $rules = [
         'form.pet_name'    => 'required|string|max:255',
@@ -45,11 +48,16 @@ class EditPetModal extends Component
     public function open($id)
     {
         $this->resetValidation();
-        $this->reset(['image']); // reset upload field
+        $this->reset(['image', 'breeds', 'loadingBreeds']); // reset upload field
         $this->petId = $id;
 
         $pet = Pet::findOrFail($id);
         $this->form = $pet->only(array_keys($this->form));
+
+        // Load breeds if type is already set
+        if ($this->form['type']) {
+            $this->loadBreeds($this->form['type']);
+        }
 
         $this->showModal = true;
     }
@@ -57,6 +65,36 @@ class EditPetModal extends Component
     public function close()
     {
         $this->showModal = false;
+    }
+
+    public function updatedFormType($value)
+    {
+        $this->form['breed'] = '';
+        if ($value) {
+            $this->loadBreeds($value);
+        } else {
+            $this->breeds = [];
+        }
+    }
+
+    private function loadBreeds($type)
+    {
+        $this->loadingBreeds = true;
+        try {
+            $apiUrl = $type === 'dog'
+                ? 'https://api.thedogapi.com/v1/breeds'
+                : 'https://api.thecatapi.com/v1/breeds';
+
+            $response = Http::get($apiUrl);
+
+            $this->breeds = collect($response->json())
+                ->pluck('name')
+                ->toArray();
+        } catch (\Exception $e) {
+            $this->breeds = [];
+        } finally {
+            $this->loadingBreeds = false;
+        }
     }
 
     public function save()

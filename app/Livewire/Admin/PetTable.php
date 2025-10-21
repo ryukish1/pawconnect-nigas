@@ -11,7 +11,7 @@ class PetTable extends Component
     use WithPagination;
 
     public $search = '';
-    public $searchBy = 'pet_name';
+    public $sortBy = 'newest'; // 👈 default sort option
     public $showModal = false;
     public $editingId = null;
 
@@ -44,7 +44,7 @@ class PetTable extends Component
         $this->resetPage();
     }
 
-    public function updatedSearchBy()
+    public function updatedSortBy()
     {
         $this->resetPage();
     }
@@ -93,20 +93,31 @@ class PetTable extends Component
 {
     $pets = Pet::query()
         ->when($this->search, function ($query) {
-            switch ($this->searchBy) {
-                case 'breed':
-                    $query->where('breed', 'like', "%{$this->search}%");
+            $query->where(function($q) {
+                $q->where('pet_name', 'like', "%{$this->search}%")
+                  ->orWhere('breed', 'like', "%{$this->search}%")
+                  ->orWhere('type', 'like', "%{$this->search}%")
+                  ->orWhere('color', 'like', "%{$this->search}%");
+            });
+        })
+        ->when($this->sortBy, function ($query) {
+            switch ($this->sortBy) {
+                case 'name_asc':
+                    $query->orderBy('pet_name', 'asc');
                     break;
-                case 'type':
-                    $query->where('type', 'like', "%{$this->search}%");
+                case 'name_desc':
+                    $query->orderBy('pet_name', 'desc');
                     break;
+                case 'oldest':
+                    $query->orderBy('created_at', 'asc');
+                    break;
+                case 'newest':
                 default:
-                    $query->where('pet_name', 'like', "%{$this->search}%");
+                    $query->orderBy('created_at', 'desc');
                     break;
             }
         })
-        ->orderBy('created_at', 'desc')
-        ->paginate(10);
+        ->paginate(5);
 
     return view('livewire.admin.pet-table', [
         'pets' => $pets,

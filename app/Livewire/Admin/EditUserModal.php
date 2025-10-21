@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use Livewire\Component;
 use Livewire\Attributes\On;
 use App\Models\User;
+use App\Services\LocationService;
 
 class EditUserModal extends Component
 {
@@ -23,6 +24,57 @@ class EditUserModal extends Component
         'barangay'  => '',
     ];
 
+    // Location data arrays
+    public $cities = [];
+    public $barangays = [];
+
+    protected $locationService;
+
+    /**
+     * Get location service safely
+     */
+    private function getLocationService()
+    {
+        if (!$this->locationService) {
+            $this->locationService = app(LocationService::class);
+        }
+        return $this->locationService;
+    }
+
+    /**
+     * Handle region change - fetch cities
+     */
+    public function updatedFormRegion()
+    {
+        $this->form['city'] = '';
+        $this->form['barangay'] = '';
+        $this->cities = [];
+        $this->barangays = [];
+        
+        if ($this->form['region']) {
+            $service = $this->getLocationService();
+            if ($service) {
+                $this->cities = $service->getCitiesByRegion($this->form['region']);
+            }
+        }
+    }
+
+    /**
+     * Handle city change - fetch barangays
+     */
+    public function updatedFormCity()
+    {
+        $this->form['barangay'] = '';
+        $this->barangays = [];
+        
+        if ($this->form['city']) {
+            $service = $this->getLocationService();
+            if ($service) {
+                $this->barangays = $service->getBarangaysByCity($this->form['city']);
+            }
+        }
+    }
+
     #[On('openUserEdit')]
     public function openModal($id)
     {
@@ -34,6 +86,23 @@ class EditUserModal extends Component
         }
 
         $this->form = $user->toArray();   // 👈 convert to array para gumana sa wire:model
+        
+        // Reset location data
+        $this->cities = [];
+        $this->barangays = [];
+        
+        // If user has location data, populate cities and barangays
+        if ($this->form['region']) {
+            $service = $this->getLocationService();
+            if ($service) {
+                $this->cities = $service->getCitiesByRegion($this->form['region']);
+                
+                if ($this->form['city']) {
+                    $this->barangays = $service->getBarangaysByCity($this->form['city']);
+                }
+            }
+        }
+        
         $this->showModal = true;
     }
 
@@ -54,6 +123,29 @@ class EditUserModal extends Component
             'form.city'       => 'nullable|string|max:100',
             'form.barangay'   => 'nullable|string|max:100',
         ]);
+
+        // Resolve location names if codes are provided
+        $service = $this->getLocationService();
+        if ($service) {
+            if ($this->form['region']) {
+                $regionName = $service->getLocationNameByCode($this->form['region'], 'region');
+                if ($regionName) {
+                    $validated['form']['region'] = $regionName;
+                }
+            }
+            if ($this->form['city']) {
+                $cityName = $service->getLocationNameByCode($this->form['city'], 'city');
+                if ($cityName) {
+                    $validated['form']['city'] = $cityName;
+                }
+            }
+            if ($this->form['barangay']) {
+                $barangayName = $service->getLocationNameByCode($this->form['barangay'], 'barangay');
+                if ($barangayName) {
+                    $validated['form']['barangay'] = $barangayName;
+                }
+            }
+        }
 
         User::findOrFail($this->form['id'])->update($validated['form']);
 

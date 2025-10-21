@@ -1,0 +1,83 @@
+/* =========================================
+   PawConnect – Navigation Styles
+   Exact copy of home page navigation design
+   ========================================= */
+
+/* CSS Variables - matching home page */
+:root {
+  --brown-900: #4b2e1a;
+  --brown-700: #5a3924;
+  --brown-500: #8b5e3c;
+  --gold-400: #d1a36a;
+  --gold-500: #d6ad42;
+  --beige-50: #f8f4f0;
+  --beige-100: #fff8e1;
+  --card: #ffffff;
+  --text: #3b2a1c;
+  --radius: 14px;
+  --shadow: 0 8px 22px rgba(0,0,0,.08);
+}
+
+/* --------- NAVBAR --------- */
+.navbar{
+  background: var(--brown-900);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 14px 28px;
+  position: sticky;
+  top:0;
+  z-index:1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,.15);
+}
+
+.logo-link{ display:flex; align-items:center; gap:.6rem; color:#fff; }
+.logo-img{ height:46px; width:auto; }
+.logo-text{ font-weight:800; font-size:1.25rem; letter-spacing:.3px; }
+
+.nav-links{ display:flex; align-items:center; gap:36px; }
+.nav-links a{ color:#fff; font-weight:700; }
+.nav-links a:hover{ color: var(--gold-400); }
+
+.menu-icon{
+  display:none;
+  background:none;
+  border:0;
+  color:#fff;
+  font-size:1.8rem;
+  cursor:pointer;
+}
+
+/* Button styles - exact copy from home page */
+.btn{
+  display:inline-block;
+  border-radius: 10px;
+  padding:.8rem 1.2rem;
+  font-weight:700;
+  transition:transform .15s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,.06);
+}
+.btn:active{ transform: translateY(1px); }
+
+.btn--primary{
+  background: var(--gold-500);
+  color: var(--brown-900);
+}
+.btn--primary:hover{ background:#f2c25a; }
+
+.btn--ghost{
+  background: transparent;
+  color:#fff;
+  border:1.5px solid rgba(255,255,255,.5);
+}
+.btn--ghost:hover{ border-color:#fff; }
+
+/* Mobile Navigation - exact copy from home page */
+@media (max-width: 768px) {
+  .nav-links{ display:none; position:absolute; right:18px; top:64px;
+    background: var(--brown-900); padding:12px; border-radius:10px; box-shadow: var(--shadow);
+    flex-direction:column; gap:12px; z-index:1001; }
+  .nav-links.show{ display:flex; }
+  .menu-icon{ display:block; }
+}

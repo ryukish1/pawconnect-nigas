@@ -11,7 +11,7 @@ class UserTable extends Component
     use WithPagination;
 
     public $search = '';
-    public $searchBy = 'name'; // 👈 default search category
+    public $sortBy = 'newest'; // 👈 default sort option
 
     // Reset to first page when search or filter changes
     public function updatedSearch()
@@ -19,7 +19,7 @@ class UserTable extends Component
         $this->resetPage();
     }
 
-    public function updatedSearchBy()
+    public function updatedSortBy()
     {
         $this->resetPage();
     }
@@ -35,31 +35,41 @@ class UserTable extends Component
         $this->dispatch('openUserEdit', id: $id);
     }
 
+    public function delete($id)
+    {
+        User::findOrFail($id)->delete();
+        $this->dispatch('userUpdated');
+    }
+
     public function render()
     {
         $users = User::query()
             ->when($this->search, function ($query) {
-                switch ($this->searchBy) {
-                    case 'phone':
-                        $query->where('phone', 'like', "%{$this->search}%");
+                $query->where(function($q) {
+                    $q->where('first_name', 'like', "%{$this->search}%")
+                      ->orWhere('last_name', 'like', "%{$this->search}%")
+                      ->orWhere('email', 'like', "%{$this->search}%")
+                      ->orWhere('phone', 'like', "%{$this->search}%");
+                });
+            })
+            ->when($this->sortBy, function ($query) {
+                switch ($this->sortBy) {
+                    case 'name_asc':
+                        $query->orderBy('first_name', 'asc');
                         break;
-
-                    case 'email':
-                        $query->where('email', 'like', "%{$this->search}%");
+                    case 'name_desc':
+                        $query->orderBy('first_name', 'desc');
                         break;
-
-                    case 'created_at':
-                        // Match exact date (YYYY-MM-DD) or allow partial match
-                        $query->whereDate('created_at', $this->search);
+                    case 'oldest':
+                        $query->orderBy('created_at', 'asc');
                         break;
-
-                    default: // name
-                        $query->whereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$this->search}%"]);
+                    case 'newest':
+                    default:
+                        $query->orderBy('created_at', 'desc');
                         break;
                 }
             })
-            ->orderBy('created_at', 'desc')
-            ->paginate(10);
+            ->paginate(5);
 
         return view('livewire.admin.user-table', [
             'users' => $users,

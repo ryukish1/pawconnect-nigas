@@ -1,0 +1,322 @@
+/* ===== GLOBAL COMPONENT STYLES ===== */
+
+/* CSS Variables for consistent theming */
+:root {
+    /* Gold theme colors */
+    --gold-50: #fefce8;
+    --gold-100: #fef3c7;
+    --gold-200: #fde68a;
+    --gold-300: #fcd34d;
+    --gold-400: #fbbf24;
+    --gold-500: #d6ad42;
+    --gold-600: #c19a3a;
+    --gold-700: #a78b2a;
+    --gold-800: #8b5a1a;
+    --gold-900: #744210;
+    
+    /* Gray theme colors */
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    
+    /* Brown theme colors */
+    --brown-50: #fdf7f0;
+    --brown-100: #f9e6d3;
+    --brown-200: #f2d0a7;
+    --brown-300: #e8b97b;
+    --brown-400: #dda04f;
+    --brown-500: #d08b2b;
+    --brown-600: #b8751f;
+    --brown-700: #9e5f1a;
+    --brown-800: #844a15;
+    --brown-900: #6a3a10;
+    
+    /* Beige theme colors */
+    --beige-50: #fefdfb;
+    --beige-100: #fdf8f3;
+    --beige-200: #f9f0e6;
+    --beige-300: #f4e6d3;
+    --beige-400: #edd9c0;
+    --beige-500: #e6ccad;
+    --beige-600: #d4b896;
+    --beige-700: #c2a47f;
+    --beige-800: #b09068;
+    --beige-900: #9e7c51;
+}
+
+/* ===== BUTTON COMPONENT STYLES ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation-specific button styling - restore original appearance */
+.navbar .btn {
+    display: inline-block;
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    font-weight: 700;
+    transition: transform 0.15s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.navbar .btn:active { 
+    transform: translateY(1px); 
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(214, 173, 66, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Button Sizes */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 6px;
+}
+
+.btn-md {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 8px;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+    border-radius: 10px;
+}
+
+/* Button Variants */
+.btn-primary {
+    background-color: var(--gold-500);
+    color: white;
+    border: 2px solid var(--gold-500);
+}
+
+.btn-primary:hover {
+    background-color: var(--gold-600);
+    border-color: var(--gold-600);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(214, 173, 66, 0.3);
+}
+
+/* Navigation-specific button variants - restore original styling */
+.navbar .btn-primary {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.5);
+}
+
+.navbar .btn-primary:hover {
+    border-color: #fff;
+    transform: translateY(-1px);
+}
+
+.navbar .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: none;
+}
+
+.navbar .btn-outline:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-1px);
+}
+
+.navbar .btn-ghost {
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.5);
+}
+
+.navbar .btn-ghost:hover {
+    border-color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--gray-200);
+    color: var(--gray-800);
+    border: 2px solid var(--gray-200);
+}
+
+.btn-secondary:hover {
+    background-color: var(--gray-300);
+    border-color: var(--gray-300);
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--gold-600);
+    border: 2px solid var(--gold-500);
+}
+
+.btn-outline:hover {
+    background-color: var(--gold-500);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--gray-700);
+    border: 2px solid transparent;
+}
+
+.btn-ghost:hover {
+    background-color: var(--gray-100);
+    color: var(--gray-900);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--gold-600);
+    border: 2px solid var(--gold-500);
+}
+
+.btn-outline:hover {
+    background-color: var(--gold-500);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: white;
+    border: 2px solid #dc2626;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: #059669;
+    color: white;
+    border: 2px solid #059669;
+}
+
+.btn-success:hover {
+    background-color: #047857;
+    border-color: #047857;
+    transform: translateY(-1px);
+}
+
+/* ===== NAVIGATION COMPONENT STYLES ===== */
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    color: var(--gray-700);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: var(--gray-100);
+    color: var(--gray-900);
+    transform: translateY(-1px);
+}
+
+.nav-link.active {
+    background-color: var(--gold-100);
+    color: var(--gold-800);
+    border-color: var(--gold-200);
+    box-shadow: 0 2px 4px rgba(214, 173, 66, 0.2);
+}
+
+.nav-link:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(214, 173, 66, 0.3);
+}
+
+/* ===== NAVIGATION BAR SPECIFIC STYLES ===== */
+.navbar .nav-link {
+    margin: 0 0.25rem;
+    font-size: 0.95rem;
+}
+
+.navbar .btn {
+    margin: 0 0.25rem;
+    font-size: 0.95rem;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-link {
+        width: 100%;
+        justify-content: center;
+        margin: 0.25rem 0;
+    }
+    
+    .navbar .nav-link,
+    .navbar .btn {
+        margin: 0.25rem 0;
+    }
+}
+
+/* ===== ANIMATION ENHANCEMENTS ===== */
+.btn,
+.nav-link {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover,
+.nav-link:hover {
+    transform: translateY(-1px);
+}
+
+.btn:active,
+.nav-link:active {
+    transform: translateY(0);
+}
+
+/* ===== CONSISTENCY OVERRIDES ===== */
+/* Ensure all navigation elements use the same base styling */
+.navbar a:not(.logo-link):not(.btn),
+.navbar button:not(.btn) {
+    @apply nav-link;
+}
+
+/* Override any existing button styles in navigation */
+.navbar .btn {
+    @apply btn btn-md;
+}
+
+/* Ensure consistent spacing */
+.navbar .nav-links > * {
+    margin: 0 0.25rem;
+}

@@ -36,9 +36,11 @@
                                 <label class="block text-sm font-medium text-gray-700 mb-2">Pet Image</label>
                                 @if ($form['pet_image'])
                                     <div class="mb-4">
-                                        <img src="{{ Storage::url($form['pet_image']) }}" 
+                                        <img src="{{ asset('images/pets/' . $form['pet_image']) }}" 
                                              alt="Pet Image" 
-                                             class="w-32 h-32 object-cover rounded-lg border border-yellow-200">
+                                             class="w-32 h-32 object-cover rounded-lg border border-yellow-200"
+                                             onerror="this.src='{{ asset('images/PET_logo.png') }}'"
+                                             loading="lazy">
                                     </div>
                                 @endif
                                 <input type="file" wire:model="image" class="w-full border border-yellow-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400 transition-colors">

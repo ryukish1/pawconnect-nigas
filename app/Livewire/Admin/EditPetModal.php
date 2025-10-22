@@ -80,20 +80,78 @@ class EditPetModal extends Component
     private function loadBreeds($type)
     {
         $this->loadingBreeds = true;
+        
         try {
             $apiUrl = $type === 'dog'
                 ? 'https://api.thedogapi.com/v1/breeds'
                 : 'https://api.thecatapi.com/v1/breeds';
 
-            $response = Http::get($apiUrl);
+            $response = Http::timeout(10)->get($apiUrl);
 
-            $this->breeds = collect($response->json())
-                ->pluck('name')
-                ->toArray();
+            if ($response->successful()) {
+                $this->breeds = collect($response->json())
+                    ->pluck('name')
+                    ->toArray();
+            } else {
+                $this->breeds = $this->getFallbackBreeds($type);
+            }
         } catch (\Exception $e) {
-            $this->breeds = [];
+            // Use fallback breeds if API fails
+            $this->breeds = $this->getFallbackBreeds($type);
         } finally {
             $this->loadingBreeds = false;
+        }
+    }
+
+    private function getFallbackBreeds($type)
+    {
+        if ($type === 'dog') {
+            return [
+                'Golden Retriever',
+                'Labrador Retriever',
+                'German Shepherd',
+                'French Bulldog',
+                'Bulldog',
+                'Poodle',
+                'Beagle',
+                'Rottweiler',
+                'German Shorthaired Pointer',
+                'Yorkshire Terrier',
+                'Siberian Husky',
+                'Dachshund',
+                'Boxer',
+                'Great Dane',
+                'Chihuahua',
+                'Shih Tzu',
+                'Boston Terrier',
+                'Border Collie',
+                'Australian Shepherd',
+                'Maltese',
+                'Mixed Breed'
+            ];
+        } else {
+            return [
+                'Persian',
+                'Maine Coon',
+                'British Shorthair',
+                'Ragdoll',
+                'American Shorthair',
+                'Scottish Fold',
+                'Sphynx',
+                'Russian Blue',
+                'Siamese',
+                'Abyssinian',
+                'Birman',
+                'Oriental Shorthair',
+                'Devon Rex',
+                'Cornish Rex',
+                'Manx',
+                'Norwegian Forest Cat',
+                'Himalayan',
+                'Exotic Shorthair',
+                'Burmese',
+                'Mixed Breed'
+            ];
         }
     }
 
@@ -105,13 +163,23 @@ class EditPetModal extends Component
 
         // handle image upload
         if ($this->image) {
-            // delete old file if exists
-            if ($pet->pet_image && Storage::disk('public')->exists($pet->pet_image)) {
-                Storage::disk('public')->delete($pet->pet_image);
+            // Ensure directory exists
+            if (!file_exists(public_path('images/pets'))) {
+                mkdir(public_path('images/pets'), 0777, true);
             }
 
-            $path = $this->image->store('pets', 'public');
-            $this->form['pet_image'] = $path;
+            // delete old file if exists
+            if ($pet->pet_image && file_exists(public_path('images/pets/' . $pet->pet_image))) {
+                unlink(public_path('images/pets/' . $pet->pet_image));
+            }
+
+            $filename = time() . '_' . $this->image->getClientOriginalName();
+            
+            // Move file directly to public/images/pets
+            $this->image->move(public_path('images/pets'), $filename);
+            
+            // Store the filename in database
+            $this->form['pet_image'] = $filename;
         }
 
         $pet->update($this->form);

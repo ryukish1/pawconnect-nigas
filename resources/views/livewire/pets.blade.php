@@ -46,9 +46,11 @@
            data-sex="{{ $pet->gender }}">
         {{-- Pet Image --}}
         <div class="pet-image-container">
-          <img src="{{ asset('storage/' . $pet->pet_image) }}" 
+          <img src="{{ asset('images/pets/' . $pet->pet_image) }}" 
                alt="{{ $pet->pet_name }}" 
-               class="pet-image">
+               class="pet-image"
+               onerror="this.src='{{ asset('images/PET_logo.png') }}'"
+               loading="lazy">
         </div>
 
         {{-- Pet Info --}}
@@ -71,14 +73,20 @@
 
           {{-- Action Button --}}
           <div class="pet-action">
-            @if(strtolower($pet->status) === 'adopted')
-              <x-button variant="secondary" size="medium" disabled class="w-full">
-                Adopt Me
-              </x-button>
-            @else
+            @if($pet->status === 'available')
               <x-button variant="primary" size="medium" wire:click="adoptPet({{ $pet->id }})" class="w-full">
                 Adopt Me
               </x-button>
+            @elseif($pet->status === 'on_hold')
+              <div class="status-badge status-on-hold">
+                <span class="status-icon">⏳</span>
+                <span class="status-text">On Hold</span>
+              </div>
+            @elseif($pet->status === 'adopted')
+              <div class="status-badge status-adopted">
+                <span class="status-icon">✅</span>
+                <span class="status-text">Adopted</span>
+              </div>
             @endif
           </div>
         </div>
@@ -209,4 +217,38 @@
     }
   };
 </script>
+
+<style>
+.status-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  width: 100%;
+}
+
+.status-on-hold {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 2px solid #f59e0b;
+}
+
+.status-adopted {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 2px solid #10b981;
+}
+
+.status-icon {
+  font-size: 1rem;
+}
+
+.status-text {
+  font-weight: 600;
+}
+</style>
 @endpush

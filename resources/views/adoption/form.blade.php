@@ -11,7 +11,7 @@
     
     <div class="pet-info-card">
         <div class="pet-image">
-            <img src="{{ asset('storage/' . $pet->pet_image) }}" alt="{{ $pet->pet_name }}">
+            <img src="{{ asset('images/pets/' . $pet->pet_image) }}" alt="{{ $pet->pet_name }}" onerror="this.src='{{ asset('images/PET_logo.png') }}'">
         </div>
         <div class="pet-details">
             <h3>{{ $pet->pet_name }}</h3>
@@ -53,7 +53,7 @@
             
             <div class="form-group">
                 <label for="phone">Phone Number *</label>
-                <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required>
+                <input type="tel" id="phone" name="phone" value="{{ old('phone', auth()->user()->phone) }}" required>
                 @error('phone')
                     <span class="error">{{ $message }}</span>
                 @enderror
@@ -75,9 +75,36 @@
                 @enderror
             </div>
             
+            <div class="form-group">
+                <label for="message">Additional Message (Optional)</label>
+                <textarea id="message" name="message" rows="3" placeholder="Any additional information you'd like to share...">{{ old('message') }}</textarea>
+                @error('message')
+                    <span class="error">{{ $message }}</span>
+                @enderror
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="terms" required>
+                    <span class="checkmark"></span>
+                    I agree to the <a href="#" class="link">Terms and Conditions</a> and <a href="#" class="link">Privacy Policy</a>
+                </label>
+                @error('terms')
+                    <span class="error">{{ $message }}</span>
+                @enderror
+            </div>
+            
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="newsletter">
+                    <span class="checkmark"></span>
+                    I would like to receive updates about PawConnect and pet care tips
+                </label>
+            </div>
+            
             <div class="form-actions">
                 <x-button variant="secondary" size="medium" href="{{ route('pets.index') }}">Cancel</x-button>
-                <x-button variant="primary" size="medium" type="submit">Submit Application</x-button>
+                <x-button variant="primary" size="medium" type="submit">Submit Adoption Request</x-button>
             </div>
         </form>
     </div>

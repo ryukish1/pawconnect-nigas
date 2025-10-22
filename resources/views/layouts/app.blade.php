@@ -38,13 +38,11 @@
             @auth
                 @if(Auth::user()->role === 'admin')
                     <a href="{{ route('admin.dashboard') }}" class="btn btn--ghost">Admin Dashboard</a>
+                @else
+                    <a href="{{ route('adoption.index') }}" class="btn btn--ghost">My Adoptions</a>
                 @endif
-                <a href="{{ route('adoption.index') }}" class="btn btn--ghost">My Adoptions</a>
 
-                <form method="POST" action="{{ route('logout') }}" style="display:inline;">
-                    @csrf
-                    <button type="submit" class="btn btn--ghost">Logout</button>
-                </form>
+                <button type="button" class="btn btn--ghost" onclick="openLogoutModal()">Logout</button>
             @endauth
         </nav>
 
@@ -53,7 +51,7 @@
 
     <!-- ===== MAIN CONTENT ===== -->
     <main>
-        {{ $slot }}
+        @yield('content')
     </main>
 
     <!-- ===== FOOTER ===== -->
@@ -90,6 +88,36 @@
         </div>
     </footer>
 
+    <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+    <div id="logoutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Confirm Logout</h2>
+                <span class="close" onclick="closeLogoutModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="logout-content">
+                    <div class="logout-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d6ad42" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16,17 21,12 16,7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>Are you sure you want to logout?</h3>
+                    <p>You'll need to sign in again to access your account and adoption history.</p>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeLogoutModal()" class="btn btn--secondary">Cancel</button>
+                    <form method="POST" action="{{ route('logout') }}" style="display:inline;">
+                        @csrf
+                        <button type="submit" class="btn btn--primary">Yes, Logout</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ===== SCRIPTS ===== -->
     <script>
         // Mobile nav toggle
@@ -101,6 +129,31 @@
                 menuToggle.setAttribute('aria-expanded', String(!expanded));
                 navLinks.classList.toggle('show');
             });
+        }
+
+        // Logout Modal Functions
+        function openLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) {
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        function closeLogoutModal() {
+            const modal = document.getElementById('logoutModal');
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const logoutModal = document.getElementById('logoutModal');
+            if (event.target === logoutModal) {
+                closeLogoutModal();
+            }
         }
     </script>
     @livewireScripts

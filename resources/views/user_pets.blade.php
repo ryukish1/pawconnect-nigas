@@ -62,9 +62,11 @@
         <div class="pet-card bg-white shadow-lg rounded-lg overflow-hidden flex flex-col">
             {{-- Pet Image --}}
             <div class="h-48 w-full flex items-center justify-center bg-gray-100">
-                <img src="{{ asset('storage/' . $pet->pet_image) }}" 
+                <img src="{{ asset('images/pets/' . $pet->pet_image) }}" 
      alt="{{ $pet->pet_name }}" 
-     class="max-w-[200px] max-h-[200px] object-contain mx-auto">
+     class="max-w-[200px] max-h-[200px] object-contain mx-auto"
+     onerror="this.src='{{ asset('images/PET_logo.png') }}'"
+     loading="lazy">
 
 
 

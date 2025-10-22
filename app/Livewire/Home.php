@@ -11,6 +11,6 @@ class Home extends Component
     {
         $user = Auth::user(); // currently logged in user
         return view('livewire.home', compact('user'))
-            ->layout('layouts.app');
+            ->layout('components.app-layout');
     }
 }

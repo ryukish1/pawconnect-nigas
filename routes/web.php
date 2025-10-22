@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminAdoptionController;
 use App\Http\Controllers\AdoptionController;
 use App\Http\Controllers\AboutController;
 use App\Livewire\Admin\UserTable;
@@ -45,4 +46,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/users', [App\Http\Controllers\Admin\AdminDashboardController::class, 'users'])->name('users');
     Route::delete('/users/{user}', [AdminDashboardController::class, 'destroy'])->name('users.destroy');
     Route::get('/pets', [AdminDashboardController::class, 'pets'])->name('pets');
+    
+    // Adoption management routes
+    Route::get('/adoptions', [AdminAdoptionController::class, 'index'])->name('adoptions');
+    Route::get('/adoptions/{request}', [AdminAdoptionController::class, 'show'])->name('adoptions.show');
+    Route::post('/adoptions/{request}/approve', [AdminAdoptionController::class, 'approve'])->name('adoptions.approve');
+    Route::post('/adoptions/{request}/decline', [AdminAdoptionController::class, 'decline'])->name('adoptions.decline');
 });

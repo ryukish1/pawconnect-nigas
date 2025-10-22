@@ -64,6 +64,6 @@ class Pets extends Component
     public function render()
     {
         return view('livewire.pets')
-            ->layout('layouts.app');
+            ->layout('components.app-layout');
     }
 }
